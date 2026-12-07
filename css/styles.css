@@ -1524,6 +1524,28 @@ html[data-theme="dark"] .theme-toggle__icon--sun {
   background: rgba(255, 255, 255, 0.045);
 }
 
+.quote-card--link {
+  justify-content: center;
+  align-items: center;
+  min-height: 230px;
+  border-top: 0;
+  background: var(--acid) !important;
+  color: var(--dark-ink);
+  text-align: center;
+  text-decoration: none;
+}
+
+.quote-card--link:hover,
+.quote-card--link:focus-visible {
+  color: var(--dark-ink);
+  background: color-mix(in srgb, var(--acid) 86%, white) !important;
+}
+
+.quote-card--link {
+  color: var(--dark-ink);
+  font-weight: 600;
+}
+
 .quote-card {
   display: flex;
   min-height: 230px;

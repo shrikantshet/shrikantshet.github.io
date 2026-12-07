@@ -325,10 +325,11 @@ function renderTestimonials() {
       (item) => `
         <figure class="quote-card reveal">
           <blockquote>“${escapeHTML(item.quote)}”</blockquote>
-          <figcaption><strong>${escapeHTML(item.person)}</strong><span>${escapeHTML(item.context)}</span>${item.url ? `<a href="${escapeHTML(item.url)}" target="_blank" rel="noreferrer">${escapeHTML(item.source)}</a>` : ""}</figcaption>
+          <figcaption><strong>${escapeHTML(item.person)}</strong><span>${escapeHTML(item.context)}</span>${item.url ? `<a href="${escapeHTML(item.url)}" target="_blank" rel="noreferrer">${escapeHTML(item.source)}</a>` : item.source ? `<span>${escapeHTML(item.source)}</span>` : ""}</figcaption>
         </figure>`,
     )
-    .join("");
+    .join("") +
+    `<a class="quote-card quote-card--link reveal" href="https://www.linkedin.com/in/shrikantshet/details/recommendations/" target="_blank" rel="noreferrer">View more recommendations on LinkedIn</a>`;
 }
 
 function renderProfile() {
