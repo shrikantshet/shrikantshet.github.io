@@ -416,6 +416,22 @@
       "parallel": true
     },
     {
+      "id": "independent-2025-gap",
+      "period": "1 Apr 2025 — 19 Jun 2025",
+      "organization": "Independent practice",
+      "detail": "Worked with Hirlekar Precision.",
+      "role": "Freelance Software Developer",
+      "tags": [
+        "Freelance",
+        "Software development"
+      ],
+      "tabs": [
+        "technology"
+      ],
+      "startDate": "2025-04-01",
+      "endDate": "2025-06-19"
+    },
+    {
       "id": "hirlekar-executive-assistant",
       "period": "20 Jun 2025 — 20 Nov 2025",
       "organization": "Hirlekar Precision",
@@ -482,10 +498,10 @@
     },
     {
       "id": "fullstack-interactive-developer",
-      "period": "1 Jan 2022 — Present",
+      "period": "1 Jan 2022 — 30 Nov 2023",
       "organization": "Full-stack Interactive LLP",
       "detail": "Full-stack development and technical consulting; consulting for Commutec/FleetOZ preceded the CTO appointment at Aurafox.",
-      "role": "Co-founder",
+      "role": "Senior Fullstack Developer",
       "tags": [
         "Software development"
       ],
@@ -494,8 +510,7 @@
         "technology"
       ],
       "startDate": "2022-01-01",
-      "endDate": null,
-      "parallel": true
+      "endDate": "2023-11-30"
     },
     {
       "id": "independent-2021",
@@ -1465,13 +1480,13 @@
     }
   ],
   "experienceTotals": {
-    "asOf": "2026-10-02",
+    "asOf": "2026-12-07",
     "method": "Distinct calendar days across all roles, including start and end dates; overlapping days count once. Approximate years and months use 365.2425 days per year. Mechanical industry includes JSW Steel, Sudarshan Chemical Industries, and Hirlekar Precision. Categories may overlap and must not be summed to calculate overall experience.",
-    "totalDays": 4623,
+    "totalDays": 4689,
     "categories": [
       {
         "label": "IT and management",
-        "days": 2830
+        "days": 2896
       },
       {
         "label": "Research and teaching",

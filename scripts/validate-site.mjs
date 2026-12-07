@@ -92,7 +92,7 @@ const engagementIds = new Set([...experienceIds, ...communityEngagementIds]);
 const projectIds = new Set(data.projects.map((project) => project.id));
 const isCommunityDate = (value) => value === null || /^\d{4}-\d{2}$/.test(value);
 assert(data.projects.length === 17, `Expected 17 project records, found ${data.projects.length}`);
-assert(data.experiences.length === 18, `Expected 18 experience records, found ${data.experiences.length}`);
+assert(data.experiences.length === 19, `Expected 19 experience records, found ${data.experiences.length}`);
 assert(data.projects.every((project) => project.period), "Every project needs its recorded period or an explicit unknown-date label");
 assert(data.experiences.every((experience) => /^\d{4}-\d{2}(?:-\d{2})?$/.test(experience.startDate) && (!experience.endDate || experience.endDate >= experience.startDate)), "Experience dates must be chronological");
 assert(data.profile.name === "Shrikant Avinash Shet", "Profile name must be consistent");

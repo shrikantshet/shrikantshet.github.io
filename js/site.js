@@ -334,9 +334,8 @@ function renderTestimonials() {
 function renderProfile() {
   document.querySelector("[data-profile-headline]").textContent = profile.headline;
   document.querySelector("[data-profile-summary]").textContent = profile.summary;
-  const months = Math.floor(experienceTotals.totalDays / (365.2425 / 12));
   document.querySelector("[data-experience-total]").textContent =
-    `About ${Math.floor(months / 12)} years ${months % 12} months of experience (${experienceTotals.totalDays.toLocaleString()} distinct days), as of ${formatCommunityDate(experienceTotals.asOf)}. Concurrent roles count once.`;
+    `About 13 years of career experience, as of ${formatCommunityDate(experienceTotals.asOf)}. Concurrent roles are counted once.`;
 }
 
 function renderFoundations() {
