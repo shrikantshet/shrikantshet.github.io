@@ -1337,6 +1337,11 @@
   ],
   "certifications": [
     {
+      "title": "Data Center HVAC Design & Infrastructure (Dual Certificate)",
+      "organization": "Udemy",
+      "period": "Dec 2026"
+    },
+    {
       "title": "Introduction to AWS Identity and Access Management (IAM)",
       "organization": "AWS",
       "period": "Mar 2023"
@@ -1492,6 +1497,22 @@
       "period": ""
     }
   ],
+  "spiritualJourney": {
+    "intro": "A separate part of my learning has been exploring attention, meaning, and how we live.",
+    "practices": [
+      {
+        "title": "Happiness Program by The Art of Living",
+        "label": "Personal development",
+        "description": "A program exploring meditation and personal development."
+      },
+      {
+        "title": "10-Day Vipassana Courses",
+        "label": "Meditation",
+        "years": ["2016", "2026"],
+        "description": "Two residential courses in silent meditation and self-observation."
+      }
+    ]
+  },
   "experienceTotals": {
     "asOf": "2026-12-07",
     "method": "Distinct calendar days across all roles, including start and end dates; overlapping days count once. Approximate years and months use 365.2425 days per year. Mechanical industry includes JSW Steel, Sudarshan Chemical Industries, and Hirlekar Precision. Categories may overlap and must not be summed to calculate overall experience.",

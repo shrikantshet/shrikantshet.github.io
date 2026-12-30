@@ -48,6 +48,7 @@ const {
   education,
   publications,
   certifications,
+  spiritualJourney,
   awards,
   teamTechnologies,
   experienceTotals,
@@ -349,6 +350,11 @@ function renderFoundations() {
     <article class="foundation-card reveal"><span>Continuing development</span><h3>Courses and certifications</h3><ul class="foundation-records foundation-records--columns">${certifications.map(record).join("")}</ul><a class="text-link" href="https://www.linkedin.com/in/shrikantshet/details/certifications/" target="_blank" rel="noreferrer">View credentials on LinkedIn ↗</a></article>`;
 }
 
+function renderSpiritualJourney() {
+  document.querySelector("[data-spiritual-journey]").innerHTML = `
+    ${spiritualJourney.practices.map((item) => `<article class="spiritual-practice"><span class="spiritual-practice__label">${escapeHTML(item.label)}</span><h3>${escapeHTML(item.title)}</h3><p>${escapeHTML(item.description)}</p>${item.years ? `<div class="spiritual-practice__years" aria-label="Completion years">${item.years.map((year) => `<span>${escapeHTML(year)}</span>`).join("")}</div>` : ""}</article>`).join("")}`;
+}
+
 function renderContactDock() {
   const emailComposeUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(contact.email)}`;
   const whatsappMessage = encodeURIComponent(contact.whatsappMessage);
@@ -574,4 +580,5 @@ renderTestimonials();
 renderContactDock();
 renderProfile();
 renderFoundations();
+renderSpiritualJourney();
 observeReveals();

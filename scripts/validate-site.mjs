@@ -96,7 +96,7 @@ assert(data.experiences.length === 19, `Expected 19 experience records, found ${
 assert(data.projects.every((project) => project.period), "Every project needs its recorded period or an explicit unknown-date label");
 assert(data.experiences.every((experience) => /^\d{4}-\d{2}(?:-\d{2})?$/.test(experience.startDate) && (!experience.endDate || experience.endDate >= experience.startDate)), "Experience dates must be chronological");
 assert(data.profile.name === "Shrikant Avinash Shet", "Profile name must be consistent");
-assert(data.publications.length === 3 && data.certifications.length === 31, "Foundations must retain the complete publication and credential inventory");
+assert(data.publications.length === 3 && data.certifications.length === 32, "Foundations must retain the complete publication and credential inventory");
 assert(!data.projects.some((project) => project.client.includes("Rance") && /\bERP\b/i.test(JSON.stringify(project))), "RanceLab public project content must omit ERP");
 assert(data.aiPractice?.title && data.aiPractice?.description, "AI practice needs a title and description");
 assert(data.aiPractice?.journey?.length === 5, "AI practice needs five journey stages");

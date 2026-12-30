@@ -1589,6 +1589,73 @@ html[data-theme="dark"] .theme-toggle__icon--sun {
   background: var(--coral);
 }
 
+.spiritual-section {
+  color: var(--inverse-text);
+  background: var(--inverse-bg-soft);
+}
+
+.spiritual-section .section-heading {
+  border-color: rgba(255, 255, 255, 0.22);
+}
+
+.spiritual-section .section-heading > p {
+  color: rgba(255, 255, 255, 0.62);
+}
+
+.spiritual-journey {
+  display: grid;
+  gap: 1.25rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.spiritual-practice {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: clamp(1.5rem, 3vw, 2.5rem);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-top: 4px solid var(--blue);
+  background: rgba(255, 255, 255, 0.045);
+}
+
+.spiritual-practice:nth-child(2) {
+  border-top-color: var(--acid);
+}
+
+.spiritual-practice__label {
+  color: var(--acid);
+  font-family: var(--mono);
+  font-size: var(--label-size);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.spiritual-practice h3 {
+  margin: 1.4rem 0 0.75rem;
+  font-family: var(--serif);
+  font-size: clamp(1.8rem, 3vw, 2.7rem);
+  font-weight: 400;
+  line-height: 1;
+}
+
+.spiritual-practice p {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.68);
+}
+
+.spiritual-practice__years {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 1.25rem;
+}
+
+.spiritual-practice__years span {
+  padding: 0.3rem 0.65rem;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  font-family: var(--mono);
+  font-size: var(--label-size);
+}
+
 .section-heading--community {
   border-color: rgba(17, 19, 15, 0.35);
 }
@@ -2099,6 +2166,10 @@ body.is-modal-open {
 
   .research-intro {
     position: static;
+  }
+
+  .spiritual-journey {
+    grid-template-columns: 1fr;
   }
 
   .testimonial-grid {
