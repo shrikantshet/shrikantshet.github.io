@@ -1268,6 +1268,26 @@
       "description": "Continuing personal finance education."
     }
   ],
+  "academicProjects": [
+    {
+      "title": "Prototype solar cold storage for fishermen",
+      "organization": "IIT Madras · Neyveli Lignite Corporation",
+      "period": "May–Jul 2017",
+      "description": "Research and consulting project under Prof. A. Mani. Used MATLAB for simulation, designed the system, and prepared the manufacturing tender for the prototype on India's eastern coast."
+    },
+    {
+      "title": "Exergetic analysis of transcritical carbon dioxide refrigeration cycle modifications",
+      "organization": "M.Tech · Thermal and Fluids Engineering",
+      "period": "May 2015–Jul 2016",
+      "description": "Used Engineering Equation Solver to analyse irreversibility in modified transcritical CO₂ refrigeration cycles."
+    },
+    {
+      "title": "Design and fabrication of tube-in-tube heat exchangers for a domestic air conditioner",
+      "organization": "B.Tech · Mechanical Engineering",
+      "period": "Jun 2012–May 2013",
+      "description": "Designed, fabricated, and incorporated two heat exchangers into a window air conditioner for domestic hot water and potable water demand."
+    }
+  ],
   "publications": [
     {
       "title": "Experimental studies on transcritical CO2 heat pump system for simultaneous water cooling and heating application",
