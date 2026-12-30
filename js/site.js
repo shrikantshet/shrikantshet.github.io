@@ -195,21 +195,19 @@ function renderTimeline() {
     (experience) => activeTimelineFilter === "all" || experience.tabs.includes(activeTimelineFilter),
   );
 
-  timeline.innerHTML = filtered
-    .map((experience) => {
+  const renderEntry = (experience, placement = "") => {
       const primaryTrack = experience.tabs[0];
       const tabLabel = experience.tabs.map((tab) => timelineLabels.get(tab) || tab).join(" · ");
       const relatedProjects = projects.filter((project) => project.engagementIds.includes(experience.id));
       const workFileClass = relatedProjects.length ? "has-work-files" : "";
       return `
-        <article id="engagement-${escapeHTML(experience.id)}" class="timeline-entry reveal" data-track="${escapeHTML(primaryTrack)}">
+        <article id="engagement-${escapeHTML(experience.id)}" class="timeline-entry reveal" data-track="${escapeHTML(primaryTrack)}" ${placement ? `style="${placement}"` : ""}>
           <div class="timeline-entry__period">${escapeHTML(experience.period)}</div>
           <div class="timeline-entry__marker" aria-hidden="true"></div>
           <div class="timeline-entry__card ${workFileClass}">
             <div class="timeline-entry__main">
               <div class="timeline-entry__topline">
                 <span class="track-label">${escapeHTML(tabLabel)}</span>
-                ${experience.parallel ? '<span class="parallel-label">parallel engagement</span>' : ""}
               </div>
               <h3>${escapeHTML(experience.role)}</h3>
               <p class="timeline-entry__organization">${escapeHTML(experience.organization)}</p>
@@ -221,8 +219,82 @@ function renderTimeline() {
             ${renderRelationships("Work files", relatedProjects.map(makeProjectLink))}
           </div>
         </article>`;
-    })
-    .join("");
+  };
+
+  const dateValue = (value, end = false) => {
+    const [year, month, day] = value.split("-").map(Number);
+    return Date.UTC(year, month - 1, day || (end ? new Date(Date.UTC(year, month, 0)).getUTCDate() : 1));
+  };
+  const now = new Date();
+  const today = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+  const ranges = filtered.map((item) => ({
+    item,
+    start: dateValue(item.startDate),
+    end: item.endDate ? dateValue(item.endDate, true) : today,
+  })).sort((a, b) => b.end - a.end || b.start - a.start);
+  const groups = [];
+  for (const range of ranges) {
+    const group = groups.at(-1);
+    if (group && range.end >= group.start) {
+      group.ranges.push(range);
+      group.start = Math.min(group.start, range.start);
+    } else {
+      groups.push({ start: range.start, ranges: [range] });
+    }
+  }
+
+  const freelanceParent = filtered.find((item) => item.id === "independent-2025");
+  const freelanceClientIds = new Set([
+    "dream-vision-freelance",
+    "rance-consultant",
+    "joule-fractional-cto",
+    "joule-consultant",
+    "cctech-software-consultant",
+  ]);
+  const freelanceClients = freelanceParent
+    ? ranges.filter(({ item }) => freelanceClientIds.has(item.id))
+      .sort((a, b) => b.start - a.start || b.end - a.end)
+      .map(({ item }) => item)
+    : [];
+  const shahuParent = filtered.find((item) => item.id === "shahu-assistant-professor");
+  const lienIds = new Set(["iit-madras-research-scholar", "icsr-iit-madras-project-officer"]);
+  const lienRoles = shahuParent
+    ? ranges.filter(({ item }) => lienIds.has(item.id))
+      .sort((a, b) => b.start - a.start)
+      .map(({ item }) => item)
+    : [];
+  const groupedIds = new Set([...freelanceClients, ...lienRoles].map((item) => item.id));
+  const timelineGroups = groups.map(({ ranges: members }) => ({
+    ranges: members.filter(({ item }) => !groupedIds.has(item.id)),
+  })).filter(({ ranges: members }) => members.length);
+
+  const renderTimelineItem = (item, placement = "") => {
+    const entry = renderEntry(item, placement);
+    const children = item.id === freelanceParent?.id ? freelanceClients
+      : item.id === shahuParent?.id ? lienRoles : [];
+    if (!children.length) return entry;
+    const label = item.id === shahuParent?.id ? "On lien" : "Client engagements";
+    const cards = children.map((child) => renderEntry(child)).join("");
+    return entry.replace(
+      "</article>",
+      `<div class="freelance-engagements"><p class="freelance-engagements__label">${label}</p>${cards}</div></article>`,
+    );
+  };
+
+  timeline.innerHTML = timelineGroups.map(({ ranges: members }) => {
+    if (members.length === 1) return renderTimelineItem(members[0].item);
+    const boundaries = [...new Set(members.flatMap(({ start, end }) => [end + 86400000, start]))].sort((a, b) => b - a);
+    const laneEnds = [];
+    const entries = members.map(({ item, start, end }) => {
+      let lane = laneEnds.findIndex((nextStart) => nextStart > end);
+      if (lane < 0) lane = laneEnds.length;
+      laneEnds[lane] = start;
+      const rowStart = boundaries.indexOf(end + 86400000) + 1;
+      const rowEnd = boundaries.indexOf(start) + 1;
+      return renderTimelineItem(item, `--lane:${lane + 1};--row:${rowStart} / ${rowEnd}`);
+    });
+    return `<div class="timeline-overlap" style="--lanes:${laneEnds.length};--rows:${boundaries.length - 1}">${entries.join("")}</div>`;
+  }).join("");
   observeReveals();
 }
 

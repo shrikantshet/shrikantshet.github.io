@@ -1313,6 +1313,82 @@ html[data-theme="dark"] .theme-toggle__icon--sun {
   min-width: 0;
 }
 
+.freelance-engagements {
+  display: grid;
+  min-width: 0;
+  grid-column: 3;
+  gap: 0.65rem;
+  margin: 0.75rem 0 0 1rem;
+  padding-left: 1rem;
+  border-left: 2px solid var(--technology);
+}
+
+.freelance-engagements__label {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.65);
+  font-family: var(--mono);
+  font-size: var(--label-size);
+  text-transform: uppercase;
+}
+
+.freelance-engagements .timeline-entry {
+  display: block;
+  min-width: 0;
+  margin: 0;
+  container-type: inline-size;
+}
+
+.freelance-engagements .timeline-entry__marker {
+  display: none;
+}
+
+.freelance-engagements .timeline-entry__period {
+  padding: 0.4rem 0;
+  text-align: left;
+}
+
+.freelance-engagements .timeline-entry__card.has-work-files {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.freelance-engagements .timeline-entry__card {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.freelance-engagements .relationship-list > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.freelance-engagements .relationship-link--action {
+  min-width: 0;
+  width: 100%;
+}
+
+.freelance-engagements .relationship-link--action span:first-child {
+  min-width: 0;
+  overflow-wrap: normal;
+}
+
+.freelance-engagements .relationship-list {
+  padding: 0.65rem 0 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  border-left: 0;
+}
+
+@container (min-width: 640px) {
+  .freelance-engagements .timeline-entry__card.has-work-files {
+    grid-template-columns: minmax(0, 1fr) minmax(230px, 0.65fr);
+  }
+
+  .freelance-engagements .relationship-list {
+    padding: 0 0 0 1rem;
+    border-top: 0;
+    border-left: 1px solid rgba(255, 255, 255, 0.2);
+  }
+}
+
 .timeline-entry__card:hover {
   border-color: rgba(255, 255, 255, 0.5);
   background: rgba(255, 255, 255, 0.07);
@@ -1374,7 +1450,7 @@ html[data-theme="dark"] .theme-toggle__icon--sun {
 
 .timeline-entry .relationship-list > div {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 1fr);
 }
 
 .timeline-entry .relationship-link--action {
@@ -1384,6 +1460,76 @@ html[data-theme="dark"] .theme-toggle__icon--sun {
 
 .timeline-entry .relationship-list__label {
   color: rgba(255, 255, 255, 0.62);
+}
+
+@media (min-width: 768px) {
+  .timeline-overlap {
+    position: relative;
+    display: grid;
+    gap: 0.7rem;
+    margin: 0 0 0.7rem 197px;
+    grid-template-columns: repeat(var(--lanes), minmax(0, 1fr));
+    grid-template-rows: repeat(var(--rows), minmax(5rem, auto));
+  }
+
+  .timeline-overlap .timeline-entry {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    align-items: stretch;
+    margin: 0;
+    grid-column: var(--lane);
+    grid-row: var(--row);
+  }
+
+  .timeline-overlap .timeline-entry__period {
+    padding: 0.6rem 0;
+    text-align: left;
+  }
+
+  .timeline-overlap .timeline-entry__marker {
+    display: none;
+  }
+
+  .timeline-overlap .timeline-entry__card {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .timeline-overlap .timeline-entry__card.has-work-files {
+    grid-template-columns: 1fr;
+    align-content: start;
+  }
+
+  .timeline-overlap .relationship-list {
+    padding: 0.75rem 0 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+    border-left: 0;
+  }
+
+  .timeline-overlap .relationship-list > div {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 900px) {
+  .timeline-entry .freelance-engagements {
+    grid-column: 1 / -1;
+    margin-left: 0;
+  }
+}
+
+@media (max-width: 680px) {
+  .timeline-entry .freelance-engagements {
+    grid-column: 2;
+    grid-row: 3;
+    margin: 0.65rem 0 0 1rem;
+    padding-left: 0.65rem;
+  }
+
+  .freelance-engagements .timeline-entry__period {
+    padding-left: 0;
+  }
 }
 
 .practice-grid {

@@ -390,6 +390,30 @@
   ],
   "experiences": [
     {
+      "id": "cctech-software-consultant",
+      "period": "24 Nov 2025 — 23 Feb 2026",
+      "organization": "Centre for Computational Technologies (CCTech)",
+      "detail": "Adani Group · Chrome plugin technical consulting",
+      "role": "Software Development Consultant",
+      "tags": ["Technical consulting", "Database design", "Team guidance"],
+      "tabs": ["technology", "leadership"],
+      "startDate": "2025-11-24",
+      "endDate": "2026-02-23",
+      "parallel": true
+    },
+    {
+      "id": "dream-vision-freelance",
+      "period": "24 Nov 2026 — Present",
+      "organization": "Dream Vision Classes",
+      "detail": "Coaching institute operations portal",
+      "role": "Freelance Software Developer",
+      "tags": ["Freelance", "Full-Stack Development"],
+      "tabs": ["technology"],
+      "startDate": "2026-11-24",
+      "endDate": null,
+      "parallel": true
+    },
+    {
       "id": "rance-consultant",
       "period": "24 Nov 2025 — 30 Sep 2026",
       "organization": "Rance Computer Pvt. Ltd.",
@@ -444,11 +468,11 @@
     },
     {
       "id": "independent-2025",
-      "period": "Nov 2025 — Present",
+      "period": "21 Nov 2025 — Present",
       "organization": "Independent practice",
       "detail": "Available for ongoing retainers in product development, modernization, and technical ownership.",
       "role": "Freelance Software Developer",
-      "startDate": "2025-11",
+      "startDate": "2025-11-21",
       "endDate": null,
       "tags": [
         "Freelance",
@@ -457,8 +481,7 @@
       ],
       "tabs": [
         "technology"
-      ],
-      "parallel": true
+      ]
     },
     {
       "id": "hirlekar-executive-assistant",
@@ -467,6 +490,7 @@
       "detail": "Mechanical industry · Odoo Enterprise customization",
       "role": "Executive Assistant",
       "tags": [
+        "Full time",
         "Management",
         "Operations"
       ],
@@ -715,6 +739,26 @@
   ],
   "projects": [
     {
+      "id": "dream-vision-operations",
+      "client": "Dream Vision Classes",
+      "title": "Coaching institute operations portal",
+      "description": "Built a portal for the institute's day-to-day operations. It manages admission leads and student admissions, fee structures, discounts, payment records and payment modes. It coordinates teachers, classrooms, timetables and student batches, tracks attendance and marks, and supports teacher payments for permanent and hourly staff. Parents can view attendance and marks live. The portal also manages complaints, leave requests, meetings, parent visits and visit logs.",
+      "role": "Freelance Software Developer",
+      "period": "24 Nov 2026 — Present",
+      "stack": [
+        "tRPC",
+        "shadcn/ui",
+        "Tailwind CSS",
+        "Next.js",
+        "Neon",
+        "PostgreSQL",
+        "TypeScript",
+        "Vercel"
+      ],
+      "engagementIds": ["dream-vision-freelance"],
+      "tabs": ["software"]
+    },
+    {
       "id": "rancelab-product-suite",
       "client": "Rance Computer · RanceLab",
       "title": "RanceLab product suite",
@@ -782,7 +826,7 @@
         "Git"
       ],
       "engagementIds": [
-        "independent-2025"
+        "cctech-software-consultant"
       ],
       "tabs": [
         "leadership",
