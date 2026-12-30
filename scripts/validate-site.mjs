@@ -91,7 +91,7 @@ const communityEngagementIds = new Set(data.communityEngagements.map((engagement
 const engagementIds = new Set([...experienceIds, ...communityEngagementIds]);
 const projectIds = new Set(data.projects.map((project) => project.id));
 const isCommunityDate = (value) => value === null || /^\d{4}-\d{2}$/.test(value);
-assert(data.projects.length === 17, `Expected 17 project records, found ${data.projects.length}`);
+assert(data.projects.length === 20, `Expected 20 project records, found ${data.projects.length}`);
 assert(data.experiences.length === 19, `Expected 19 experience records, found ${data.experiences.length}`);
 assert(data.projects.every((project) => project.period), "Every project needs its recorded period or an explicit unknown-date label");
 assert(data.experiences.every((experience) => /^\d{4}-\d{2}(?:-\d{2})?$/.test(experience.startDate) && (!experience.endDate || experience.endDate >= experience.startDate)), "Experience dates must be chronological");
@@ -109,6 +109,9 @@ assert(data.skills?.length >= 40, "Skills inventory should contain at least 40 e
 assert(new Set(data.skills).size === data.skills.length, "Skills inventory must not contain duplicates");
 assert(data.skillEmphasis?.highlight?.every((skill) => data.skills.includes(skill)), "Highlighted skills must exist in the skills inventory");
 assert(data.skillEmphasis?.border?.every((skill) => data.skills.includes(skill)), "Bordered skills must exist in the skills inventory");
+assert(data.skillGroups?.length === 4 && data.skillGroups.flatMap((group) => group.skills || []).every((skill) => data.skills.includes(skill)), "Skill groups must use the skills inventory");
+const assignedSkills = data.skillGroups.flatMap((group) => group.skills || []);
+assert(new Set(assignedSkills).size === assignedSkills.length, "Explicit skill groups must not repeat skills");
 assert(projectIds.size === data.projects.length, "Every project needs a unique id");
 assert(experienceIds.size === data.experiences.length, "Every timeline item needs a unique id");
 assert(communityEngagementIds.size === data.communityEngagements.length, "Every community engagement needs a unique id");

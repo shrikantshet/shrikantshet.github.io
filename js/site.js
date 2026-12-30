@@ -46,7 +46,6 @@ const {
   aiPractice,
   profile,
   education,
-  academicProjects,
   publications,
   certifications,
   spiritualJourney,
@@ -61,6 +60,7 @@ const {
   projects,
   projectTabs,
   skillEmphasis,
+  skillGroups,
   skills,
   testimonials,
   timelineTabs,
@@ -293,7 +293,10 @@ function renderAIPractice() {
 
 function renderSkills() {
   skillsCount.textContent = skills.length;
-  skillsCloud.innerHTML = skills
+  const assigned = new Set(skillGroups.flatMap((group) => group.skills || []));
+  skillsCloud.innerHTML = skillGroups.map((group) => {
+    const groupSkills = group.skills || skills.filter((skill) => !assigned.has(skill));
+    const items = groupSkills
     .map((skill) => {
       const emphasisClasses = [
         skillEmphasis.highlight.includes(skill) ? "skills-cloud__item--highlight" : "",
@@ -304,6 +307,8 @@ function renderSkills() {
       return `<li class="${emphasisClasses}">${escapeHTML(skill)}</li>`;
     })
     .join("");
+    return `<li class="skill-group"><h4>${escapeHTML(group.title)}</h4><p>${escapeHTML(group.description)}</p><ul class="skills-cloud">${items}</ul></li>`;
+  }).join("");
 }
 
 function renderPracticeAreas() {
@@ -345,7 +350,6 @@ function renderFoundations() {
   const record = (item) => `<li><strong>${escapeHTML(item.title)}</strong><p>${escapeHTML([item.organization, item.period].filter(Boolean).join(" · "))}</p>${item.description ? `<p>${escapeHTML(item.description)}</p>` : ""}</li>`;
   document.querySelector("[data-education]").innerHTML = `<span>Education</span><h3>Qualifications and continuing learning</h3><ul class="foundation-records">${education.map(record).join("")}</ul>`;
   document.querySelector("[data-foundations]").innerHTML = `
-    <article class="foundation-card reveal"><span>Academic research projects</span><h3>Engineering research and design</h3><ul class="foundation-records foundation-records--columns">${academicProjects.map(record).join("")}</ul></article>
     <article class="foundation-card reveal"><span>Research</span><h3>Two journal papers and one conference</h3><ul class="foundation-records foundation-records--columns">${publications.map((item) => `<li><strong>${item.url ? `<a href="${escapeHTML(item.url)}" target="_blank" rel="noreferrer">${escapeHTML(item.title)} ↗</a>` : escapeHTML(item.title)}</strong><p>${escapeHTML(item.authors)}</p><p>${escapeHTML(item.venue)} · ${escapeHTML(formatCommunityDate(item.date))} · ${escapeHTML(item.type)}</p></li>`).join("")}</ul></article>
     <article class="foundation-card reveal"><span>Recognition</span><h3>Awards and reviewing</h3><ul class="foundation-records foundation-records--columns">${awards.map(record).join("")}</ul></article>
     <article class="foundation-card reveal"><span>Delivery leadership</span><h3>Technologies used by teams I managed at Intellection</h3><p>In addition to the personal skills listed above, the Intellection delivery portfolio included these team technologies.</p><div class="tag-list">${teamTechnologies.map(makeTag).join("")}</div></article>

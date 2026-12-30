@@ -45,6 +45,10 @@
     {
       "id": "engineering",
       "label": "Engineering crossover"
+    },
+    {
+      "id": "thermal-research",
+      "label": "Thermal engineering research"
     }
   ],
   "timelineTabs": [
@@ -250,7 +254,43 @@
     "AutoCAD",
     "CATIA V5",
     "IES Virtual Environment",
-    "Engineering Equation Solver"
+    "Engineering Equation Solver",
+    "Mathcad",
+    "Heat exchanger design",
+    "Air conditioning",
+    "Simulation",
+    "NI LabVIEW",
+    "Heat pump design",
+    "R744 refrigeration",
+    "Cold storage design",
+    "Vapor absorption system design",
+    "Solar vapor absorption system design",
+    "MATLAB"
+  ],
+  "skillGroups": [
+    {
+      "id": "software",
+      "title": "Software development",
+      "description": "Application engineering, architecture, delivery and technology leadership."
+    },
+    {
+      "id": "mechanical",
+      "title": "Mechanical engineering",
+      "description": "Thermal systems, design, simulation and industrial engineering.",
+      "skills": ["Mathematical simulation", "Mechanical engineering", "AutoCAD", "CATIA V5", "IES Virtual Environment", "Engineering Equation Solver", "Mathcad", "Heat exchanger design", "Air conditioning", "Simulation", "Heat pump design", "R744 refrigeration", "Cold storage design", "Vapor absorption system design", "Solar vapor absorption system design", "MATLAB"]
+    },
+    {
+      "id": "electronics",
+      "title": "Electronics",
+      "description": "Embedded platforms, instrumentation and connected industrial systems.",
+      "skills": ["Raspberry Pi", "Arduino", "Industrial IoT", "NI LabVIEW"]
+    },
+    {
+      "id": "ai",
+      "title": "AI usage",
+      "description": "AI-assisted engineering tools and conversational applications.",
+      "skills": ["AI-assisted software engineering", "GitHub Copilot", "Supermaven", "Cursor", "Claude Code", "Codex", "ElevenLabs", "Claude Design", "Dialogflow"]
+    }
   ],
   "skillEmphasis": {
     "highlight": [
@@ -1121,6 +1161,55 @@
         "software"
       ],
       "period": "Project dates not recorded"
+    },
+    {
+      "id": "solar-cold-storage-research",
+      "client": "IIT Madras · Neyveli Lignite Corporation",
+      "title": "Prototype solar cold storage for fishermen",
+      "period": "May–Jul 2017",
+      "role": "Research and consulting",
+      "description": "Under Prof. A. Mani, used MATLAB for simulation, designed the system, and prepared the manufacturing tender for the prototype on India's eastern coast.",
+      "stack": [
+        "MATLAB",
+        "Cold storage design",
+        "Vapor absorption system design",
+        "Solar vapor absorption system design"
+      ],
+      "engagementIds": [],
+      "tabs": ["thermal-research"]
+    },
+    {
+      "id": "transcritical-co2-research",
+      "client": "M.Tech · Thermal and Fluids Engineering",
+      "title": "Exergetic analysis of transcritical carbon dioxide refrigeration cycle modifications",
+      "period": "May 2015–Jul 2016",
+      "role": "Research",
+      "description": "Used Engineering Equation Solver to analyse irreversibility in modified transcritical CO₂ refrigeration cycles.",
+      "stack": [
+        "Engineering Equation Solver",
+        "Simulation",
+        "NI LabVIEW",
+        "Heat exchanger design",
+        "Heat pump design",
+        "R744 refrigeration"
+      ],
+      "engagementIds": [],
+      "tabs": ["thermal-research"]
+    },
+    {
+      "id": "tube-in-tube-heat-exchangers",
+      "client": "B.Tech · Mechanical Engineering",
+      "title": "Design and fabrication of tube-in-tube heat exchangers for a domestic air conditioner",
+      "period": "Jun 2012–May 2013",
+      "role": "Design and fabrication",
+      "description": "Designed, fabricated, and incorporated two heat exchangers into a window air conditioner for domestic hot water and potable water demand.",
+      "stack": [
+        "Mathcad",
+        "Heat exchanger design",
+        "Air conditioning"
+      ],
+      "engagementIds": [],
+      "tabs": ["thermal-research"]
     }
   ],
   "practiceAreas": [
@@ -1266,26 +1355,6 @@
       "organization": "1% Club",
       "period": "Jul 2024 — Present",
       "description": "Continuing personal finance education."
-    }
-  ],
-  "academicProjects": [
-    {
-      "title": "Prototype solar cold storage for fishermen",
-      "organization": "IIT Madras · Neyveli Lignite Corporation",
-      "period": "May–Jul 2017",
-      "description": "Research and consulting project under Prof. A. Mani. Used MATLAB for simulation, designed the system, and prepared the manufacturing tender for the prototype on India's eastern coast."
-    },
-    {
-      "title": "Exergetic analysis of transcritical carbon dioxide refrigeration cycle modifications",
-      "organization": "M.Tech · Thermal and Fluids Engineering",
-      "period": "May 2015–Jul 2016",
-      "description": "Used Engineering Equation Solver to analyse irreversibility in modified transcritical CO₂ refrigeration cycles."
-    },
-    {
-      "title": "Design and fabrication of tube-in-tube heat exchangers for a domestic air conditioner",
-      "organization": "B.Tech · Mechanical Engineering",
-      "period": "Jun 2012–May 2013",
-      "description": "Designed, fabricated, and incorporated two heat exchangers into a window air conditioner for domestic hot water and potable water demand."
     }
   ],
   "publications": [

@@ -623,7 +623,7 @@ html[data-theme="dark"] .theme-toggle__icon--sun {
 .ai-section > .section-shell {
   display: grid;
   gap: 0.85rem 1rem;
-  grid-template-columns: minmax(0, 1.8fr) minmax(340px, 0.7fr);
+  grid-template-columns: minmax(0, 1fr);
 }
 
 .ai-section .section-heading,
@@ -745,6 +745,39 @@ html[data-theme="dark"] .theme-toggle__icon--sun {
   list-style: none;
 }
 
+.skills-groups {
+  display: grid;
+  gap: 0.6rem;
+  grid-template-columns: 1fr;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.skill-group {
+  min-width: 0;
+  padding: 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.skill-group h4 {
+  margin: 0 0 0.4rem;
+  font-family: var(--serif);
+  font-size: 1.5rem;
+  font-weight: 400;
+}
+
+.skill-group p {
+  margin: 0 0 0.8rem;
+  color: rgba(255, 255, 255, 0.65);
+  font-size: 0.8rem;
+}
+
+.skill-group .skills-cloud {
+  padding: 0;
+  border: 0;
+}
+
 .skills-cloud li {
   display: inline-flex;
   align-items: center;
@@ -768,7 +801,7 @@ html[data-theme="dark"] .theme-toggle__icon--sun {
 
 .conversion-panel {
   display: grid;
-  align-items: end;
+  align-items: start;
   align-content: space-between;
   gap: 1rem;
   margin-top: 0;
@@ -776,7 +809,7 @@ html[data-theme="dark"] .theme-toggle__icon--sun {
   color: var(--dark-ink);
   border: 1px solid var(--dark-ink);
   background: var(--acid);
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr);
 }
 
 .conversion-panel .eyebrow {
