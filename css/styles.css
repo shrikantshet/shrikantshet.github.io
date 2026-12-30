@@ -1920,6 +1920,23 @@ body.is-modal-open {
   border-top: 1px solid var(--ink);
 }
 
+.icon-sprite {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+.contact-link-icon {
+  width: 1.4rem;
+  height: 1.4rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
 .contact-links a {
   display: grid;
   align-items: center;
@@ -1927,7 +1944,7 @@ body.is-modal-open {
   padding: 1.2rem 0;
   border-bottom: 1px solid var(--line);
   font-weight: 650;
-  grid-template-columns: 0.7fr 1.3fr auto;
+  grid-template-columns: auto minmax(0, 0.7fr) minmax(0, 1.3fr) auto;
   transition: padding 160ms ease, color 160ms ease;
 }
 
@@ -2456,12 +2473,17 @@ body.is-modal-open {
 
   .contact-links a {
     align-items: start;
-    grid-template-columns: 1fr auto;
+    grid-template-columns: auto 1fr auto;
   }
 
   .contact-links a span {
-    grid-column: 1 / -1;
+    grid-column: 2 / -1;
     grid-row: 2;
+  }
+
+  .contact-links a i {
+    grid-column: 3;
+    grid-row: 1;
   }
 
   .project-modal__surface {

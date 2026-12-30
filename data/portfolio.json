@@ -186,7 +186,6 @@
     "shadcn/ui",
     "Problem Solving",
     "Startup Development",
-    "Personal Finance",
     "Technology Leadership",
     "Technology Management",
     "PlanetScale",
@@ -271,7 +270,13 @@
     {
       "id": "software",
       "title": "Software development",
-      "description": "Application engineering, architecture, delivery and technology leadership."
+      "description": "Application engineering, architecture, implementation and deployment."
+    },
+    {
+      "id": "management",
+      "title": "Management & leadership",
+      "description": "Product and project management, technical consulting and team delivery.",
+      "skills": ["Product management", "Project management", "Fractional CTO", "Technology strategy", "Requirements gathering", "Stakeholder management", "Team leadership", "Agile", "Scrum", "Technical consulting", "Technology Leadership", "Technology Management", "Startup Development"]
     },
     {
       "id": "mechanical",

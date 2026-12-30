@@ -109,7 +109,7 @@ assert(data.skills?.length >= 40, "Skills inventory should contain at least 40 e
 assert(new Set(data.skills).size === data.skills.length, "Skills inventory must not contain duplicates");
 assert(data.skillEmphasis?.highlight?.every((skill) => data.skills.includes(skill)), "Highlighted skills must exist in the skills inventory");
 assert(data.skillEmphasis?.border?.every((skill) => data.skills.includes(skill)), "Bordered skills must exist in the skills inventory");
-assert(data.skillGroups?.length === 4 && data.skillGroups.flatMap((group) => group.skills || []).every((skill) => data.skills.includes(skill)), "Skill groups must use the skills inventory");
+assert(data.skillGroups?.length === 5 && data.skillGroups.flatMap((group) => group.skills || []).every((skill) => data.skills.includes(skill)), "Skill groups must use the skills inventory");
 const assignedSkills = data.skillGroups.flatMap((group) => group.skills || []);
 assert(new Set(assignedSkills).size === assignedSkills.length, "Explicit skill groups must not repeat skills");
 assert(projectIds.size === data.projects.length, "Every project needs a unique id");
