@@ -461,22 +461,6 @@
       "parallel": true
     },
     {
-      "id": "independent-2025-gap",
-      "period": "1 Apr 2025 — 19 Jun 2025",
-      "organization": "Independent practice",
-      "detail": "Worked with Hirlekar Precision.",
-      "role": "Freelance Software Developer",
-      "tags": [
-        "Freelance",
-        "Software development"
-      ],
-      "tabs": [
-        "technology"
-      ],
-      "startDate": "2025-04-01",
-      "endDate": "2025-06-19"
-    },
-    {
       "id": "hirlekar-executive-assistant",
       "period": "20 Jun 2025 — 20 Nov 2025",
       "organization": "Hirlekar Precision",
@@ -492,6 +476,22 @@
       ],
       "startDate": "2025-06-20",
       "endDate": "2025-11-20"
+    },
+    {
+      "id": "independent-2025-gap",
+      "period": "1 Apr 2025 — 19 Jun 2025",
+      "organization": "Independent practice",
+      "detail": "Worked with Hirlekar Precision.",
+      "role": "Freelance Software Developer",
+      "tags": [
+        "Freelance",
+        "Software development"
+      ],
+      "tabs": [
+        "technology"
+      ],
+      "startDate": "2025-04-01",
+      "endDate": "2025-06-19"
     },
     {
       "id": "zataakse-cto",
